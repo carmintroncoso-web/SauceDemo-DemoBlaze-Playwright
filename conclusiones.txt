@@ -1,0 +1,42 @@
+PRUEBA TÉCNICA DE AUTOMATIZACIÓN CON PLAYWRIGHT
+Hallazgos y conclusiones | SauceDemo y DemoBlaze
+
+1. Compra de dos productos en SauceDemo
+
+El escenario E2E-01 inicia sesión con el usuario de demostración
+standard_user, añade Sauce Labs Backpack y Sauce Labs Bike Light, y revisa
+el carrito antes de completar el formulario. La prueba comprueba que haya
+una unidad de cada producto y que ambos figuren en el resumen. El criterio
+final de aceptación es que aparezca “Thank you for your order!”.
+
+La comprobación de cantidades y nombres permite detectar diferencias
+entre la selección, el carrito y el resumen. Tras una ejecución exitosa,
+la captura de la pantalla de confirmación queda adjunta al reporte.
+
+2. Registro e inicio de sesión en DemoBlaze
+
+Caso    Solicitud      Entrada                     Resultado validado
+API-01  POST /signup   Usuario nuevo y clave       HTTP 200 y respuesta vacía tras interpretarla.
+API-02  POST /signup   Usuario registrado          HTTP 200 y “This user already exist.”.
+API-03  POST /login    Credenciales correctas      HTTP 200 y cadena Auth_token con valor.
+API-04  POST /login    Usuario válido, clave falsa HTTP 200 y “Wrong password.”.
+API-05  POST /login    Usuario inexistente         HTTP 200 y “User does not exist.”.
+
+El quinto caso complementa los cuatro requeridos y permite distinguir
+entre una contraseña incorrecta y un usuario inexistente. DemoBlaze
+devuelve HTTP 200 incluso cuando rechaza la operación. Por eso, el cuerpo
+de la respuesta determina el resultado funcional de cada caso.
+
+Cada prueba crea los datos de usuario que necesita para ejecutarse de
+forma independiente. El reporte conserva la solicitud y la respuesta de
+cada caso con los valores de contraseña y token ocultos.
+
+3. Resultado y evidencia
+
+La ejecución local de Playwright del 16/12/2026 confirmó cinco pruebas de API
+aprobadas, sin fallos ni omisiones. La aprobación del escenario E2E queda
+pendiente de confirmar con el reporte de una ejecución que incluya Chromium.
+
+Para revisar la evidencia de la versión entregada, abre
+playwright-report/index.html después de ejecutar npm test o consulta el
+artefacto reporte-playwright en GitHub Actions.
